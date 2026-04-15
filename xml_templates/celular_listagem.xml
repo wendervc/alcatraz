@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    =====================================================================
+    TEMPLATE SOAP – CELULAR / LISTAGEM
+    =====================================================================
+    Este arquivo define o corpo da requisição SOAP enviada ao serviço
+    de consulta de linha celular.
+
+    Para ajustar o payload:
+      - Edite este arquivo diretamente.
+      - NÃO altere os placeholders abaixo; eles são substituídos em
+        tempo de execução pela camada de integração (soap_client.py):
+            VALOR_DO_TELEFONE  → número do celular informado no formulário
+            VALOR_DO_IMSI      → código IMSI informado no formulário
+
+    Para adicionar novos campos ao request:
+      - Inclua as tags desejadas no elemento <consultarLinha> e
+        adicione os placeholders correspondentes em soap_client.py.
+    =====================================================================
+-->
+<soapenv:Envelope
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:ctbc="http://ctbc.com.br/provisioning">
+
+    <soapenv:Header/>
+
+    <soapenv:Body>
+        <ctbc:consultarLinha>
+            <!-- Número do telefone celular (DDD + número) -->
+            <nrotelefone>VALOR_DO_TELEFONE</nrotelefone>
+
+            <!-- Código IMSI do SIM Card -->
+            <codnrosimcard>VALOR_DO_IMSI</codnrosimcard>
+        </ctbc:consultarLinha>
+    </soapenv:Body>
+
+</soapenv:Envelope>

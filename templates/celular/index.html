@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Celular{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="{{ url_for('index') }}"><i class="bi bi-house-door me-1"></i>Início</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">Celular</li>
+            </ol>
+        </nav>
+        <h2 class="fw-bold"><i class="bi bi-phone me-2 text-primary"></i>Módulo Celular</h2>
+        <p class="text-muted">Selecione a operação de provisionamento desejada.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+
+    <!-- Ação: Ativação -->
+    <div class="col-md-4">
+        <div class="card card-hover h-100 border-0 shadow-sm">
+            <div class="card-body p-4 text-center">
+                <div class="action-icon bg-success-subtle rounded-circle mx-auto mb-3">
+                    <i class="bi bi-plus-circle text-success" style="font-size: 2rem;"></i>
+                </div>
+                <h5 class="card-title fw-semibold">Ativação</h5>
+                <p class="card-text text-muted small">
+                    Ativar uma nova linha celular no sistema de provisionamento.
+                </p>
+                <span class="badge bg-warning text-dark mb-3">Em desenvolvimento</span>
+                <div>
+                    <a href="{{ url_for('celular_ativacao') }}" class="btn btn-success">
+                        <i class="bi bi-plus-circle me-1"></i>Ativação
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ação: Listagem -->
+    <div class="col-md-4">
+        <div class="card card-hover h-100 border-0 shadow-sm border-primary">
+            <div class="card-body p-4 text-center">
+                <div class="action-icon bg-primary-subtle rounded-circle mx-auto mb-3">
+                    <i class="bi bi-list-ul text-primary" style="font-size: 2rem;"></i>
+                </div>
+                <h5 class="card-title fw-semibold">Listagem</h5>
+                <p class="card-text text-muted small">
+                    Consultar informações de uma linha celular pelo telefone ou IMSI.
+                </p>
+                <span class="badge bg-success mb-3">Disponível</span>
+                <div>
+                    <a href="{{ url_for('celular_listagem') }}" class="btn btn-primary">
+                        <i class="bi bi-search me-1"></i>Consultar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ação: Reset -->
+    <div class="col-md-4">
+        <div class="card card-hover h-100 border-0 shadow-sm">
+            <div class="card-body p-4 text-center">
+                <div class="action-icon bg-warning-subtle rounded-circle mx-auto mb-3">
+                    <i class="bi bi-arrow-counterclockwise text-warning" style="font-size: 2rem;"></i>
+                </div>
+                <h5 class="card-title fw-semibold">Reset</h5>
+                <p class="card-text text-muted small">
+                    Reiniciar configurações de uma linha celular existente.
+                </p>
+                <span class="badge bg-warning text-dark mb-3">Em desenvolvimento</span>
+                <div>
+                    <a href="{{ url_for('celular_reset') }}" class="btn btn-warning">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

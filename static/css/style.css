@@ -1,0 +1,169 @@
+/*
+    =====================================================================
+    SISTEMA DE PROVISIONAMENTO ONLINE – ESTILOS CUSTOMIZADOS
+    =====================================================================
+    Complementa o Bootstrap 5 com ajustes visuais corporativos.
+    Variáveis CSS no :root facilitam a troca de tema sem alterar regras
+    em múltiplos lugares.
+*/
+
+/* ------------------------------------------------------------------
+   VARIÁVEIS DE TEMA
+   ------------------------------------------------------------------ */
+:root {
+    --nav-height: 56px;          /* Altura do menu fixo */
+    --brand-primary: #0d6efd;
+    --brand-secondary: #6c757d;
+    --card-radius: 0.625rem;
+    --result-font: "Consolas", "Courier New", monospace;
+}
+
+/* ------------------------------------------------------------------
+   LAYOUT BASE
+   ------------------------------------------------------------------ */
+body {
+    background-color: #f5f7fa;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Compensa a altura do menu fixo (fixed-top) */
+.main-content {
+    margin-top: var(--nav-height);
+    min-height: calc(100vh - var(--nav-height));
+}
+
+/* ------------------------------------------------------------------
+   NAVBAR
+   ------------------------------------------------------------------ */
+#mainNav {
+    background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%) !important;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.15);
+}
+
+#mainNav .navbar-brand {
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+}
+
+#mainNav .nav-link {
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+#mainNav .nav-link.active,
+#mainNav .nav-link:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+#mainNav .dropdown-menu {
+    border: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border-radius: var(--card-radius);
+}
+
+#mainNav .dropdown-item:hover {
+    background-color: #e8f0fe;
+}
+
+/* ------------------------------------------------------------------
+   CARDS
+   ------------------------------------------------------------------ */
+.card {
+    border-radius: var(--card-radius) !important;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Ícone dentro dos cards de ação */
+.action-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ------------------------------------------------------------------
+   PÁGINA INICIAL – ícone de boas-vindas
+   ------------------------------------------------------------------ */
+.welcome-icon {
+    animation: pulse-icon 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-icon {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%       { transform: scale(1.06); opacity: 0.85; }
+}
+
+/* ------------------------------------------------------------------
+   FORMULÁRIO DE LISTAGEM
+   ------------------------------------------------------------------ */
+.form-control:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+}
+
+.form-control-lg {
+    font-size: 1rem;
+}
+
+/* ------------------------------------------------------------------
+   ÁREA DE RESULTADO SOAP (pre formatado)
+   ------------------------------------------------------------------ */
+.result-box {
+    font-family: var(--result-font);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    max-height: 420px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+}
+
+/* ------------------------------------------------------------------
+   BREADCRUMB
+   ------------------------------------------------------------------ */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    font-size: 0.875rem;
+}
+
+.breadcrumb-item a {
+    text-decoration: none;
+    color: var(--brand-primary);
+}
+
+.breadcrumb-item a:hover {
+    text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------
+   TOAST DE NOTIFICAÇÃO (feedback de cópia)
+   ------------------------------------------------------------------ */
+#appToast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 1100;
+    min-width: 280px;
+}
+
+/* ------------------------------------------------------------------
+   RESPONSIVIDADE ADICIONAL
+   ------------------------------------------------------------------ */
+@media (max-width: 576px) {
+    .main-content {
+        margin-top: calc(var(--nav-height) + 8px);
+    }
+    .result-box {
+        font-size: 0.75rem;
+    }
+}

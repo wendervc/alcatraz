@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Banda Larga{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="{{ url_for('index') }}"><i class="bi bi-house-door me-1"></i>Início</a>
+                </li>
+                <li class="breadcrumb-item active">Banda Larga</li>
+            </ol>
+        </nav>
+        <h2 class="fw-bold"><i class="bi bi-wifi me-2 text-info"></i>Módulo Banda Larga</h2>
+        <p class="text-muted">
+            Gerenciamento e provisionamento de serviços de banda larga.
+        </p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-5 text-center">
+                <i class="bi bi-wifi text-info mb-4" style="font-size: 4rem;"></i>
+                <h4 class="fw-semibold">Módulo em Desenvolvimento</h4>
+                <p class="text-muted">
+                    O módulo de Banda Larga está preparado para receber as seguintes
+                    ações de provisionamento:
+                </p>
+
+                <!-- Lista de ações planejadas para Banda Larga -->
+                <!--
+                    PARA ADICIONAR AÇÕES FUTURAS:
+                    1. Crie as rotas em app.py (ex.: /banda-larga/ativacao)
+                    2. Crie o template HTML em templates/banda_larga/
+                    3. Crie o template XML em xml_templates/ se necessário
+                    4. Adicione o link na lista abaixo
+                -->
+                <ul class="list-group list-group-flush text-start mt-4">
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-plus-circle text-secondary me-3 fs-5"></i>
+                        <div>
+                            <strong>Ativação</strong>
+                            <div class="small text-muted">Ativar serviço de banda larga</div>
+                        </div>
+                        <span class="badge bg-secondary ms-auto">Em breve</span>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-list-ul text-secondary me-3 fs-5"></i>
+                        <div>
+                            <strong>Listagem</strong>
+                            <div class="small text-muted">Consultar assinaturas ativas</div>
+                        </div>
+                        <span class="badge bg-secondary ms-auto">Em breve</span>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-arrow-counterclockwise text-secondary me-3 fs-5"></i>
+                        <div>
+                            <strong>Reset</strong>
+                            <div class="small text-muted">Reiniciar configurações do serviço</div>
+                        </div>
+                        <span class="badge bg-secondary ms-auto">Em breve</span>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-x-circle text-secondary me-3 fs-5"></i>
+                        <div>
+                            <strong>Cancelamento</strong>
+                            <div class="small text-muted">Cancelar serviço de banda larga</div>
+                        </div>
+                        <span class="badge bg-secondary ms-auto">Em breve</span>
+                    </li>
+                </ul>
+
+                <a href="{{ url_for('index') }}" class="btn btn-outline-info mt-4">
+                    <i class="bi bi-house-door me-1"></i>Voltar ao Início
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
